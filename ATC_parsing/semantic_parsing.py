@@ -109,6 +109,7 @@ def make_lexicon(dData):
         lines = regex_file.splitlines()
 
         dRegexCategory = {}
+        dAllCategories = {}
 
         """
         *dRegexCategory* dictionary maps all regexes from *regex.txt* into categories. Hence we can't 
@@ -123,6 +124,8 @@ def make_lexicon(dData):
             
             if record.startswith('#'):
                 category = record.strip(' #\n').upper()
+                
+                dAllCategories[category] = 1
             else:
                 regex = record.strip(' \n').replace('r"','').replace('"','').lower()
                 if regex != '':
@@ -130,6 +133,10 @@ def make_lexicon(dData):
 
         dData['regex_category'] = dRegexCategory            
 
+        count = 1
+        for c in sorted(dAllCategories):
+            print(str(count)+'\t'+c)
+            count += 1       
 
         dRegexComplexity = {}
 
