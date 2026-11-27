@@ -133,10 +133,12 @@ def make_lexicon(dData):
 
         dData['regex_category'] = dRegexCategory            
 
+        '''
         count = 1
         for c in sorted(dAllCategories):
             print(str(count)+'\t'+c)
-            count += 1       
+            count += 1   
+        '''    
 
         dRegexComplexity = {}
 
