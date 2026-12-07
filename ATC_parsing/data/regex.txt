@@ -4,7 +4,7 @@ r"\bWilco\b"
 
 #advisory
 r"\bbe\s+advised\b"
-r"\b(?:will\s+)?advise\b"
+r"\badvise\b"
 r"\badvised\b"
 r"\bfurther\s+advised\b"
 r"\bsuggest\b"
@@ -30,6 +30,7 @@ r"\bwzz\b"
 r"\blot\b"
 r"\bthy\b"
 r"\bswr\b"
+r"\bswa\b"
 r"\bibe\b"
 r"\bfin\b"
 r"\btap\b"
@@ -360,12 +361,14 @@ r"\bafter\b"
 r"\bthereafter\b"
 
 #AFTERSTOP
-r"\bto stop AFTER inference\b"
+r"AFTER stop nesting "
 
 #ALTIMETER 
-r"\baltimeter\s+(\d+[.,]?\d+\b)"
+r"\baltimeter\s+\d+[.,]?\d+\b"
 r"\baltimeter\b"
 #Altitude
+r"\bdescending\s+(\d+\s+feet)\b"
+r"\bdescending\s+(\d+\s+feet\s+AGL)\b"
 r"\btransition\s+altitude\b"
 r"\bhigher\b"
 r"\blower\b"
@@ -376,12 +379,11 @@ r"\bMinimum\s+vectoring\s+altitude\b"
 r"\blevel\b"
 r"\bAGL\b"
 r"\bfeet\s+AGL\b"
-r"#\bVFR\s+altitude\b"
+r"\b\d+\s+feet\s+AGL\b"
 
 
 
-r"#\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve)\s+thousand\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+hundred)\b" 
-r"#\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve)\s+thousand\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+hundred)\b" 
+
 
 
 r"\bdescending\s+through\s+(\d+[.,]?\d*)\b"
@@ -394,15 +396,23 @@ r"\bclimbing\s+through\s+((zero|one|two|three|four|five|six|seven|eight|nine|nin
 r"\bclimbing\s+through\s+((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand))\b" 
 r"\bclimbing\s+through\s+((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand))\b" 
 
-r"\bmaintain\s+(\d+[.,]?\d*)\s+feet\b"
+r"\bmaintain\s+(\d+[.,]?\d*\s+feet)\b"
+r"\bmaintain\s+(\d+[.,]?\d*\s+feet\s+AGL)\b"
 
-r"\bpassing\s+(\d+[.,]?\d*)\s+feet\b"
+r"\bpassing\s+(\d+[.,]?\d*\s+feet)\b"
+r"\bpassing\s+(\d+[.,]?\d*\s+feet\s+AGL)\b"
 
 r"\bclimbing\s+through\s+(\d+[.,]?\d*)\b"
 r"\bclimb\s+to\s+(\d+[.,]?\d*)\b"
+r"\bclimb\s+to\s+(\d+[.,]?\d*\s+feet)\b"
+r"\bclimb\s+to\s+(\d+[.,]?\d*\s+feet\s+AGL)\b"
 r"\bclimb\s+initially\s+(\d+[.,]?\d*)\b"
+r"\bclimb\s+initially\s+(\d+[.,]?\d*\s+feet)\b"
+r"\bclimb\s+initially\s+(\d+[.,]?\d*\s+feet\s+AGL)\b"
 
 r"\bdescend\s+to\s+(\d+[.,]?\d*)\b"
+r"\bdescend\s+to\s+(\d+[.,]?\d*\s+feet)\b"
+r"\bdescend\s+to\s+(\d+[.,]?\d*\s+feet\s+AGL)\b"
 
 
 r"\bclimb\s+to\s+((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand))\b" 
@@ -487,14 +497,15 @@ r"\bapproaches\b"
 
 #ApproachNAVAID
 r"\bILS\b"
-r"\b(?:the\s+)?localizer\b"
+r"\blocalizer\b"
 r"\bglide\s+slope\b"
 
 
 #approved
 r"\bapproved\b"
-#approvedSTOP
-r"is used to stop approved expansion"
+
+#APPROVEDSTOP
+r"APPROVED stop nesting"
 
 #Area
 r"\barea\s+(Alfa|Alpha|Bravo|Charlie|Delta|Echo|Foxtrot|Golf|Hotel|India|Juliet[t]?|Kilo|Lima|Mike|November|Oscar|Papa|Quebec|Romeo|Sierra|Tango|Uniform|Victor|Whiskey|Xray|Yankee|Zulu)\b"
@@ -536,8 +547,6 @@ r"\bas\b"
 #At 
 r"\bat\b"
 
-#Be
-r"\bbe\b"
 
 #before
 r"\bbefore\b"
@@ -547,7 +556,8 @@ r"\bprior\b"
 r"\bbehind\b"
 r"\btrail\s+behind\b"
 
-
+#beyond
+r"\bbeyond\b"
 
 #block
 r"\bblock\b"
@@ -602,8 +612,8 @@ r"\b(?!\d{1,2}[lr])\d+[a-z]{2,3}\b"
 r"\b(?!\d{1,2}[lr])\d{2,10}[a-z]\b"
 
 #CALLSIGNSTOP
-r"\b to stop inference\b"
-
+r"CALLSIGN stop nesting"
+ 
 #cancellation
 r"\bcanceling\b"
 r"\bcancel\b"
@@ -629,14 +639,18 @@ r"\bceiling\s+((zero|one|two|three|four|five|six|seven|eight|nine|niner|hundred|
 #CLEAR
 r"\bSky\s+condition\s*:?\s*(\bclear\b)"
 
+#CLEAROF
+r"\bclear\s+of\b"
+
 #Cleared
 r"\bcleared\b"
 
-#ClearedSTOP
-r"\b stop inference\b"
+#CLEAREDSTOP
+r"CLEARED stop nesting"
 
 
 #clearance
+r"\b(pushback\s+and\s+taxi)\s+clearance\b"
 r"\b\bIFR\s+release\b\b"
 r"\bterrain\s+clearance\b"
 r"\bcleared\s+to\s+(VFR\s+on\s+top)\b"
@@ -655,11 +669,15 @@ r"(?<!\bIFR\s)\bdeparture\s+clearance\b"
 r"\btaxi\s+clearance\b"
 
 
-#ClearanceSTOP
-r"\bstop clearence inference\b"
+#CLEARANCESTOP
+r"CLEARANCE stop nesting"
+
 
 #ClockPosition
 r"\boclock\b"
+r"\b\d+\s+oclock\b"
+r"\b((one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve)\s+oclock)\b"
+
 
 #Confirmation
 r"\bcopy\s+it\b"
@@ -689,7 +707,7 @@ r"\bsubject\s+to\b"
 r"\bin\s+the\s+event\s+of\b"
 
 #CONDITIONSTOP
-r"\b to stop the category inference\b"
+r"CONDITIONS stop nesting"
 
 
 #conditionalinstructions
@@ -712,6 +730,8 @@ r"\b(few(\s+at)*)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|hun
 
 
 #Comparison
+r"\bless\s+than\b"
+r"\bnot\s+above\b"
 r"\bor\s+lower\b"
 r"\bcouple\s+more\b"
 r"\bor\s+higher\b"
@@ -740,6 +760,9 @@ r"\band\b"
 
 #Context
 r"\babracadabra\b"
+
+#CONTROLFUNCTION
+r"is used to control parsing at any step"
 
 #Controller
 r"\bdelivery\b"
@@ -929,18 +952,17 @@ r"\bdiscretion\s+leveled\b"
 
 
 #distance
-r"\bmile[s]?\b"
 r"\bnautical\s+mile[s]?\b"
 r"\btrack\s+mile[s]?\b"
 r"\b(kilometer|kilometers|kilometres)\b"
-r"\b(\d+[.,]?\d*)\s+miles\b"
-r"\b(\d+[.,]?\d*)\s+nautical\s+miles\b"
+r"\b\d+[.,]?\d*\s+miles?\b"
+r"\b\d+[.,]?\d*\s+nautical\s+miles*\b"
 r"\b(\d+[.,]?\d*)\s+(?:miles|nautical\s+miles|kilometer|kilometers|kilometres)\b"
-r"\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand))\s+(?:mile|miles|nautical\s+miles|track miles|kilometer|kilometers|kilometres)\b"
-r"\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand))\s+(?:mile|miles|nautical miles|track miles|kilometer|kilometers|kilometres)\b"
-r"\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand))\s+(?:mile|miles|nautical miles|track miles|kilometer|kilometers|kilometres)\b"
-r"\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand))\s+(?:mile|miles|nautical miles|track miles|kilometer|kilometers|kilometres)\b"
-r"\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand))\s+(mile|miles|nautical miles|track miles|kilometer|kilometers|kilometres)\b"
+r"\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(mile|miles|nautical\s+miles|track miles|kilometer|kilometers|kilometres))\b"
+r"\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(mile|miles|nautical miles|track miles|kilometer|kilometers|kilometres))\b"
+r"\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(mile|miles|nautical miles|track miles|kilometer|kilometers|kilometres))\b"
+r"\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(mile|miles|nautical miles|track miles|kilometer|kilometers|kilometres))\b"
+r"\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(mile|miles|nautical miles|track miles|kilometer|kilometers|kilometres))\b"
 
 
 
@@ -979,11 +1001,14 @@ r"\bexcept\b"
 
 
 #expect
+r"\byou\s+will\s+be\b"
 r"\bexpect\b"
 r"\bexpecting\b"
 r"\bawait\b"
 r"\bEFC\b"
 
+#EXPECTSTOP
+r"EXPECT stop nesting"
 
 #Safety
 r"\btraffic\s+conflict\b"
@@ -1018,11 +1043,15 @@ r"\b(?:left\s+)?heading\b"
 r"\b(?:right\s+)?heading\b"
 r"\brunway\s+heading\b"
 r"\bassigned\s+heading\b"
+r"\bpresent\s+heading\b"
+r"\bheading\s+\d\d\d\b"
+r"\bassigned\s+heading\s+\d\d\d\b"
 
 
 
-#headingSTOP
-r"is used to stop heading expansion"
+#HEADINGSTOP
+r"HEADING stop nesting"
+
 
 #Height
 r"\bheight\b"
@@ -1041,16 +1070,14 @@ r"\bwonderful\s+day\b"
 
 #Hold
 r"\bholding\b"
-r"\bholding\s+short\b"
 r"\bjoin\s+the\s+hold\b"
-r"\b(?:will\s+)?hold\s+short\b"
+r"\bhold\s+short\b"
 r"\bholding\s+instructions\b"
-r"\b(?:will\s+)?hold\b"
+r"\bhold\b"
 r"\bthe\s+(hold)\b"
 
 #HoldingPoint
 r"\b(holding\s+(point|position))\b"
-r"#\bhold\s+position\b"
 r"\bhold\s+short\s+line\b"
 r"\b(holding\s+(point|position)\s+(\w\d))\b"
 r"\b(holding\s+(point|position)\s+\w\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner))\b"
@@ -1079,9 +1106,6 @@ r"\bwhilst\b"
 r"\b[a-z]\d+\b"
 r"\b\b\b[a-z]\s+\d+\b\b\b"
 
-#If
-r"#\bonce\b"
-r"#\bif\b"
 
 
 
@@ -1107,19 +1131,20 @@ r"\binstead\s+of\b"
 r"\bbetween\b"
 
 #intention
+r"\bwill\s+enter\b"
 r"\bintentions*\b"
 r"\bwhat\s+you\s+want\s+to\s+do\b"
 
 #IS
 r"\bis\b"
-r"\bwill\s+be\b"
+r"\bbe\b"
 r"\bindicate[s]?\b"
-r"\bindicated\b"
 r"\bappear\b"
-r"\bthis\s+is\b"
 
 
 #speed
+r"\b\d+\s+knots?\b"
+r"\b((zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+knots?)\b"
 r"\b(IAS|TAS|GS)\b"
 r"\bkt\b"
 r"\bknots*\b"
@@ -1156,15 +1181,15 @@ r"\bminimum\s+rate\b"
 r"\bslowly\b"
 
 #speedreduce
-r"\breduce\b"
-r"\breducing\b"
+r"\b(reduce)\s+speed\b"
+r"\b(reducing)\s+speed\b"
 r"\bslow\b"
 
 
 #Feature
 r"\bmedium\s+to\s+poor\b"
 r"\bmedium\b"
-
+r"\bstandard\b"
 r"\bpoor\b"
 r"\bgood\b"
 r"\bbackup\b"
@@ -1197,7 +1222,6 @@ r"\bstandard\b"
 r"\bloud\s+background\s+whistle\b"
 r"\breadability\b"
 r"\bsimultaneous\b"
-r"#\bvisual\b"
 r"\binstrument\b"
 r"\blow\b"
 r"\bshear\b"
@@ -1276,24 +1300,23 @@ r"\bQTE\b"
 r"\bflight\b"
 
 #FLevel
-r"\blevel\s+at\b(?![\s\w\d]*\s+altitude)(?![\s\w\d]*\s+feet)(?![\s\w]*\s+thousand)"
-r"\blevel\s+at\s+(\d+[.,]?\d*)\b(?![\s\w\d]*\s+altitude)(?![\s\w\d]*\s+feet)"
+-r"\blevel\s+at\b(?![\s\w\d]*\s+altitude)(?![\s\w\d]*\s+feet)(?![\s\w]*\s+thousand)"
+-r"\blevel\s+at\s+(\d+[.,]?\d*)\b(?![\s\w\d]*\s+altitude)(?![\s\w\d]*\s+feet)"
 -r"\blevel\s+at\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\b(?![\s\w\d]*\s+altitude)(?![\s\w\d]*\s+feet)"
 r"\blevel\b(?![\s\w\d]*\s+feet)(?![\s\w\d]*\s+altitude)(?![\s\w\d]*\s+measure)"
 r"\b(?:zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(final)\b"
 r"\bfinal\s+level\b(?![\s\w\d]*\s+altitude)
 r"\bfinal\s+level\b(?![\s\w\d]*\s+feet)"
 r"\bfinal\s+requested\b"
-r"\bflight\s+levels*\b(?![\s\w\d]*\s+altitude)
-r"\bflight\s+level*\b(?![\s\w\d]*\s+feet)"
-r"#\b(level)\s+flight\b"
+r"\bflight\s+level(?:\s+(?!altitude).)*\b"
+r"\bflight\s+level(?:\s+(?!feet).)*\b"
 r"\blevel\s+flight\b"
 r"\b(level)\s+flevel\d\b"
 r"\bFL\d+\b"
+r"\bflight\s+level\s+\d\d\d\b"
 
 
 #FLevelValue
-r"\bflight\s+level\s+(\d+)\b"
 r"\bflight\s+level\s+((zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|hundred|thousand))\b(?![\s\w\d]*\s+altitude)(?![\s\w\d]*\s+feet)"
 r"\bflight\s+level\s+((zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|hundred|thousand))\b(?![\s\w\d]*\s+altitude)(?![\s\w\d]*\s+feet)"
 
@@ -1348,7 +1371,6 @@ r"\bfrom\b"
 #APPROACHNOTCOMPLETED
 r"\bgo\s+around\b"
 r"\bgoing\s+around\b"
-r"#\bunable\s+approach\b"
 r"\bon\s+the\s+missed\s+approach\b"
 r"\bon\s+the\s+missed\b"
 r"\bmissed\s+approach\b"
@@ -1388,33 +1410,21 @@ r"\btaxiing\b"
 r"\b(?:the\s+)?marshaller\b"
 r"\bmarshals\b"
 
-#GW
-r"#\bgive\s+way\b"
 
 
 #maintain
 r"\bmaintain\b"
 
-#maintainstop
-r"\bto stop inference\b"
+#MAINTAINSTOP
+r"MAINTAIN stop nesting"
+
 
 #Measure
 r"\bfeet\b"
 r"\bmillimeter\b"
 r"\binch\b"
-r"#\bmile[s]?\b"
-r"#\bnautical\s+mile[s]?\b"
-r"#\btrack\s+mile[s]?\b"
-r"#\b(kilometer|kilometers|kilometres|hectopascals*)\b"
 r"\bhectopascals*\b"
-r"#\b(\d+[.,]?\d*)\s+miles\b"
-r"#\b(\d+[.,]?\d*)\s+nautical\s+miles\b"
-r"#\b(\d+[.,]?\d*)\s+(?:miles|nautical\s+miles|kilometer|kilometers|kilometres|hectopascals*)\b"
-r"#\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand))\s+(?:mile|miles|nautical\s+miles|track miles|kilometer|kilometers|kilometres|hectopascals*)\b"
-r"#\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand))\s+(?:mile|miles|nautical miles|track miles|kilometer|kilometers|kilometres|hectopascals*)\b"
-r"#\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand))\s+(?:mile|miles|nautical miles|track miles|kilometer|kilometers|kilometres|hectopascals*)\b"
-r"#\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand))\s+(?:mile|miles|nautical miles|track miles|kilometer|kilometers|kilometres|hectopascals*)\b"
-r"#\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand))\s+(mile|miles|nautical miles|track miles|kilometer|kilometers|kilometres|hectopascals*)\b"
+r"\b\d+\s+feet\b"
 
 r"\b(\d+[.,]?\d*)\s+(?:hectopascals*)\b"
 r"\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand))\s+(?:hectopascals*)\b"
@@ -1445,6 +1455,7 @@ r"\bmarker\b"
 r"\bdme\s+capability\b"
 r"\bNDB\b"
 r"\bVOR\b"
+r"\b(VOR[\s-](A|B|C|D|E|F|G))\b"
 r"\bThermal\s+VOR\b"
 r"\bVORTAC\b"
 
@@ -1453,6 +1464,7 @@ r"\bVORTAC\b"
 r"\bestablish\b"
 r"\breenter\b"
 r"\bfollow\b"
+r"\bfollow\s+behind\b"
 r"\boverfly\b"
 r"\bentry\b"
 r"\bcircle\b"
@@ -1481,24 +1493,11 @@ r"\bcruising\b"
 r"\bmaneuvering\b"
 r"\bfly\b"
 r"\bvacate\b"
-r"\bturn\b"
-r"\bturn\s+left\b"
-r"\bturn\s+right\b"
-r"\bleft\s+turn\b"
-r"\bright\s+turn\b"
-
-
-r"\bturning\s+left\b"
-r"\bturning\s+right\b"
-r"\bleft\s+turning\b"
-r"\bright\s+turning\b"
 
 r"\bshort\s+of\b"
-r"\b(left)\s+on\b"
-r"\b(right)\s+on\b"
 
 r"\bRNAV\s+visual\b"
-r"\b(?:the\s+)?RNAV\b"
+r"\bRNAV\b"
 
 r"\bRNAV\s+GPS\b"
 r"\bRNAV\s+Del\s*Rey\b"
@@ -1566,13 +1565,16 @@ r"\bcoming\s+up\b"
 
 #IntNumber
 r"[+-]?\b\d+\b"
-r"#\b\d+\s+at\s+\d+\b"
+
+#INTNUMBERSTOP
+r"INTNUMBER stop nesting"
+
 
 #When
 r"\bwhen\b"
 
-#Whenstop
-r"to stop inference"
+#WHENSTOP
+r"WHEN stop nesting"
 
 #While
 r"\bwhile\b"
@@ -1584,7 +1586,6 @@ r"\bwith\b"
 r"\b(zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\b"
 r"\b((zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner))\b"
 r"\b((zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner))\b"
-r"#\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\s+feet)\b"
 r"\b((zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand))\b"
 
 
@@ -1611,8 +1612,13 @@ r"\boperational\s+reasons\b"
 r"\bunfamiliar\s+with\s+the\s+airport\b"
 
 #RunwayNumber
+r"\bconfirm\s+(\d+(L|R|C))\b"
 r"\btaxi\s+to\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner)\b"
-r"\brunway\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner)\b"
+r"\btaxi\s+to\s+((zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner))\b"
+r"\brunway\s+((zero|one|two|three|four|five|six|seven|eight|nine|niner)(\s+(right|left|center))?)\b"
+r"\brunway\s+((zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner)(\s+(right|left|center))?)\b"
+
+
 #WordNumPhoneAlphabet
 r"\b(zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(Alfa|Alpha|Bravo|Charlie|Delta|Echo|Foxtrot|Golf|Hotel|India|Juliet[t]?|Kilo|Lima|Mike|November|Oscar|Papa|Quebec|Romeo|Sierra|Tango|Uniform|Victor|Whiskey|Xray|Yankee|Zulu)\b"
 #RealWordNum 
@@ -1632,6 +1638,10 @@ r"\bon\b"
 r"\bonto\b"
 
 #ongoingaction
+r"\breducing\b"
+r"\bholding\s+short\b"
+r"\btransitioning\b"
+r"\bincreasing\b"
 r"\bstopping\b"
 r"\bvacating\b"
 r"\bbacktracking\b"
@@ -1655,7 +1665,7 @@ r"\bturning\b"
 r"\breturning\b"
 
 #ONGOINGACTIONSTOP
-r"\bto stop the category inference\b"
+r"ONGOINGACTION stop nesting"
 
 #operation
 r"\bflight\s+plan\s+(closure)\b"
@@ -1996,12 +2006,14 @@ r"\bmidfield\b"
 r"\bthreshold\b"
 r"\bdisplaced\s+threshold\b"
 r"\bjust\s+over\b"
+r"\bbelow\s+you\b"
 r"\btouch\s*down\b"
 r"\bbetween\s+(you)\b"
 r"\bmy\s+position\b"
 r"\bposition\b"
 r"\bpresent\s+position\b"
 r"\bend\b"
+r"\bdeparture\s+end\b"
 
 
 #PRESENTWEATHERIDENTIFICATION
@@ -2012,7 +2024,6 @@ r"\bSTAR\b"
 r"\bSID\b"
 r"\bdifferent\s+procedure\b"
 r"\bnormal\s+procedures*\b"
-r"#\bnormal\s+procedures\s+apply\b"
 r"\bas\s+published\b"
 r"\bon\s+the\s+go\b"
 r"\blost\s+link\s+procedure\b"
@@ -2060,7 +2071,7 @@ r"\bany\s+chance\b"
 #Radar
 r"\bradar\s+contact\b"
 r"\bweather\s+returns\b"
-r"#\bvector[s]?\b"
+
 
 #radial
 r"\b\d+\s+radial\b"
@@ -2068,6 +2079,19 @@ r"\bradial\b"
 
 #Rate
 r"\brate\b"
+r"\bpresent\s+rate\b"
+r"\bcurrent\s+rate\b"
+r"\bstandard\s+rate\b"
+r"\brate\s+of\s+descent\b"
+r"\brate\s+of\s+climb\b"
+r"\brate\s+of\s+turn\b"
+r"\bstandard\s+rate\s+of\s+turn\b"
+r"\bpresent\s+rate\s+of\s+descent\b"
+r"\bcurrent\s+rate\s+of\s+descent\b"
+r"\bpresent\s+rate\s+of\s+climb\b"
+r"\bcurrent\s+rate\s+of\s+climb\b"
+
+#RateUnit
 r"\bper\s+minute\b"
 
 #point
@@ -2077,7 +2101,6 @@ r"\bpoint\b"
 #Responsibility
 
 #Restriction
-r"#\bClearance\s+void\b"
 r"\baltitude\s+restrictions?\b"
 r"\bcharted\s+restrictions\b"
 r"\ball\s+charted\s+restrictions\b"
@@ -2118,13 +2141,15 @@ r"\bconstruction\b"
 r"\bresume\b"
 r"\bresuming\b"
 
-#resumeSTOP
-r"\bto stop inference of RESUME\b"
+#RESUMESTOP
+r"RESUME stop nesting"
 
 #Contact
+r"\b(return)\s+if\s+contact\b"
+r"\b(return)\s+if\s+no\s+contact\b"
 r"\breturn\s+to\s+this\s+frequency\b"
 r"\battention\b"
-r"\b(?:will\s+)?call\b"
+r"\bcall\b"
 r"\bpick\s+up\b"
 r"\blistens*\b"
 r"\bmonitor\b"
@@ -2150,7 +2175,6 @@ r"\bcorrection\b"
 r"\breport\b"
 r"\blet\s+me\s+know\b"
 r"\b(advise)\s+intentions\b"
-r"#\b((say|report|advise)\s+intentions*)\b"
 r"\b((say|report|advise)\s+request)\b"
 r"\bsay\b"
 r"\breport\s+back\b"
@@ -2158,11 +2182,11 @@ r"\bnext\s+report\b"
 r"\breport\s+estimating\b"
 r"\breport\s+reaching\b"
 
-#reportstop
-r"\bto stop inference of the REPORT category\b"
+#REPORTSTOP
+r"REPOET stop nesting"
 
 #REPORTS
-r"\bpilot\s+reports\b"
+r"\bpilot\s+reports?\b"
 r"\breports\b"
 r"\breported\b"
 
@@ -2175,22 +2199,23 @@ r"\brequesting\b"
 r"\brequested\b"
 
 #REQUESTSTOP
-r"\bjust to stop inference\b"
+r"REQUEST stop nesting"
+
 
 
 #RequestInstruction
+
+r"\breduce\b"
+
 r"\bgive\s+way\b"
-
-#REQUESTINSTRUCTIONSTOP
-r"\b just to stop inference\b"
-
 
 r"\bgive\b"
 r"\bcopy\s+clearance\b"
-r"\bwill\s+(follow)\b"
+
 r"\b(follow)\s+my\b"
 r"\bcopy\s+that\b"
 r"\bpushback\s+and\s+start\b"
+r"\bpushback\s+and\s+taxi\b"
 r"\brelease\b"
 r"\bexceed\b"
 r"\bcoordinate\b"
@@ -2201,7 +2226,7 @@ r"\bbegin\b"
 r"\ballow\b"
 r"\bextend\b"
 r"\bexecute\b"
-r"#\brequire\b"
+
 r"\binstructions*\b"
 r"\binstructed\b"
 r"\balternate\s+instructions*\b"
@@ -2219,7 +2244,8 @@ r"\bcontinue\s+on\s+present\b"
 r"\bcontinue\s+present\b"
 r"\bset\b"
 r"\bestablish\s+our\s+localizer\b"
-r"\b(?:will\s+)?need\b"
+
+r"\bneed\b"
 r"\bhave\s+to\b"
 r"\bkeep\s+an\s+eyes\b"
 r"\bpush\s*back\b"
@@ -2227,7 +2253,6 @@ r"\bsend\s+delay\s+message\b"
 r"\bbreak\b"
 r"\bbreak\s+break\b"
 r"\bincrease\b"
-r"\bincreasing\b"
 r"\bleave\b"
 r"\bpush\b"
 r"\breach\b"
@@ -2238,7 +2263,6 @@ r"\bstop\b"
 r"\bfile\b"
 r"\bcontinue\b"
 r"\bcomply\b"
-r"#\brequest\b"
 r"\bdirect\s+request\b"
 r"\bdeparture\s+information\b"
 
@@ -2275,14 +2299,19 @@ r"\bair\s+taxi\b"
 r"\bgo\b"
 r"\bactivate\b"
 
-
-#REQUESTINSTRUCTIONSTART
 r"\bRead\s*back\b"
-#REQUESTINSTRUCTIONFLY
-r"\bmake\s*an\s*offset\b"
-
 
 r"\bout\s+of\b"
+
+#REQUESTINSTRUCTIONSTOP
+r"REQUESTINSTRUCTION stop nesting"
+
+#REQUESTINSTRUCTIONSTART
+r"OLD VERSION \bRead\s*back\b"
+#REQUESTINSTRUCTIONFLY
+r"OLD VERSION \bmake\s*an\s*offset\b"
+
+
 #REQUESTINSTRUCTIONIDENT
 r"\bident\b"
 #Route
@@ -2294,7 +2323,6 @@ r"\bairway\b"
 r"\bglide\s+path\b"
 r"\bfiled\s+route\b"
 r"\bplanned\s+route\b"
-r"#\b(?:airway\s+)?flight\s+plan\s+route\b"
 r"\bflight\s+plan\s+route\b"
 r"\barc\b"
 r"\barc\s+south\b"
@@ -2340,9 +2368,11 @@ r"\bfull\s+length\b"
 r"\brunway\b" 
 r"\brunways\b" 
 r"\ball\s+runways\b" 
-r"\brunway\s+(\d\dR)\b" 
-r"\brunway\s+(\d\dC)\b" 
-r"\brunway\s+(\d\dL)\b" 
+r"\brunway\s+\d\dR?\b" 
+r"\brunway\s+\d\dC?\b" 
+r"\brunway\s+\d\dL?\b"
+r"\b(runway\s+\d\d\s+(Right|Left|Center))\b" 
+
 r"\bcross\s+(\d*\d\dR)\b" 
 r"\bcross\s+(\d*\d\dC)\b" 
 r"\bcross\s+(\d*\d\dL)\b" 
@@ -2389,7 +2419,7 @@ r"\bloop\d\b"
 r"\bloop\d\s+departure\b"
 r"\b(loop\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner))\s+departure\b"
 r"\b(loop\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner))\b"
-r"#\b[a-z]{3,5}\d\s+departure\b"
+
 
 r"\babbey\d\b"
 r"\bablog\d\b"
@@ -2516,6 +2546,7 @@ r"\blogan\d\b"
 r"\blomki\d\b"
 r"\blomsi\d\b"
 r"\blonam\d\b"
+r"\blumen\d\b"
 r"\blurag\d\b"
 r"\bmates\d\b"
 r"\bmerce\d\b"
@@ -2618,8 +2649,6 @@ r"\b\b[0-9][a-z]\b\b"
 #Side
 r"\b((north|east|south|west)\s+side)\b"
 r"\brunway[s]?\s+\d+\s+(left|right|center)\b(?!\s+hand)"
-r"#\b\d+\s+(left|right|center)\b(?!\s+hand)"
-r"#\b(?:zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(left|right|center)\b(?!\s+hand)"
 r"\b\d+\s+(left|right)\b(?!\s+hand)"
 r"\brunway\s+\d+\s+(left|right|center)\b(?!\s+hand)"
 r"\b(?:zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(left|right)\b(?!\s+hand)"
@@ -2627,6 +2656,8 @@ r"\b(?:runway\s+)(?:zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(
 
 
 #squawk
+r"\b(squawk\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner)\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner))\b"
+r"\bsquawk\s+\d\d\d\d\b"
 r"\bsquawk\s+code\b"
 r"\bsquawk\b"
 r"\bsquak\b"
@@ -2643,11 +2674,11 @@ r"\bstand\s*by\b"
 r"waypoint\s+version"
 r"\bdescend\s+via\s+([a-z]{5}\d)\b"
 r"\b([a-z]{5}\d)\s+arrival\b"
-r"#\b([a-z]{5}\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner))\b"
 r"\b(RNAV\s+[a-z]{5}\d)\s+arrival\b"
 
 
 #Status
+r"\bindicated\b"
 r"\bcopied\b"
 r"\bwhen\s+(get\s+to)\b"
 r"\byou\s+(get\s+to)\b"
@@ -2665,20 +2696,15 @@ r"\byou\s+see\b"
 r"\bcrosses\b"
 r"\bvacates\b"
 r"\bnot\s+yet\s+clear\b"
-r"#\bremain\s+(outside)\b"
-r"#\bestablished\s+on\s+the\s+localizer\b"
-r"#\bunable\b"
 r"\bno\s+factor\b"
 r"\bthe\s+go\b"
 r"\btraffic\s+observed\b"
-r"#\b(?:that\s+)?traffic\s+in\s+sight\b"
 r"\bnegative\s+contact\b"
 r"\bin\s+sight\b"
 r"\brunway\s+in\s+sight\b"
 r"\b(?:the\s+)?airport\s+in\s+sight\b"
 r"\baerodrome\s+in\s+sight\b"
 r"\bfield\s+in\s+sight\b"
-r"#\bunable\s+landing\s+clearance\b"
 r"\bclear\s+of\s+corridor\b"
 r"\bclear\s+of\s+weather\b"
 r"\bclear\s+of\s+conflict\b"
@@ -2715,9 +2741,7 @@ r"\bready\b"
 r"\bon\s+test\b"
 r"\bvacated\b"
 r"\bfree\b"
-r"#\bapproved\b"
 r"\bapprove\b"
-r"#\bcleared\b"
 r"\brecleared\b"
 
 r"\bcorrect\b"
@@ -2726,7 +2750,6 @@ r"\bin\s+use\b"
 r"\bILS\s+approach\s+in\s+use\b"
 r"\bavailable\b"
 r"\bunavailable\b"
-r"#\bcleared\s+to\s+land\b"
 r"\bcan\s+begin\b"
 r"\bwill\s+be\s+provided\b"
 r"\bprovided\b"
@@ -2735,9 +2758,7 @@ r"\bin\s+progress\b"
 
 r"\bactivated\b"
 r"\bestablished\b"
-r"#\bestablish\b"
 r"\bfully\s+established\b"
-r"#\bfully\s+establish\b"
 r"\bequipped\b"
 
 #TMPPREPROCESSING
@@ -2756,6 +2777,20 @@ r"\bstandard\s+right\s+turns\b"
 r"\bleft\s+turns\b"
 r"\bstandard\s+left\s+turns\b"
 
+r"\bturn\b"
+r"\bturn\s+left\b"
+r"\bturn\s+right\b"
+r"\bleft\s+turn\b"
+r"\bright\s+turn\b"
+
+
+r"\bturning\s+left\b"
+r"\bturning\s+right\b"
+r"\bleft\s+turning\b"
+r"\bright\s+turning\b"
+
+r"\b(left)\s+on\b"
+r"\b(right)\s+on\b"
 
 #Thankyou
 r"\bappreciate\b"
@@ -2763,8 +2798,10 @@ r"\bthank\s+you\b"
 r"\bthank\s+you\s+very\s+much\b"
 r"\bthanks\b"
 
-#statusstop
-r"\bto stop status inference\b"
+#STATUSSTOP
+r"STATUS stopnesting"
+
+
 
 #surface
 r"\bsurface\b"
@@ -2815,9 +2852,6 @@ r"\btaxi\s+.*\b(intersection)\b"
 r"\btaxiway\s+.*\b(intersection)\b"
 r"\brunway\s+.*\b(intersection)\b"
 r"\bvacate\s+.*\b(intersection)\b"
-r"#\b(short)\s+of\s+runway\b"
-r"#\b(short)\s+of\s+\d+\b"
-r"#\b(short)\s+of\s+(?:zero|one|two|three|four|five|six|seven|eight|nine|niner)\b"
 r"\b\d+\s+on\s+(Alfa|Alpha|Bravo|Charlie|Delta|Echo|Foxtrot|Golf|Hotel|India|Juliet[t]?|Kilo|Lima|Mike|November|Oscar|Papa|Quebec|Romeo|Sierra|Tango|Uniform|Victor|Whiskey|Xray|Yankee|Zulu)\b"
 r"\b(?:one|two|three|four|five|six|seven|eight|nine|niner)\s+on\s+(Alfa|Alpha|Bravo|Charlie|Delta|Echo|Foxtrot|Golf|Hotel|India|Juliet[t]?|Kilo|Lima|Mike|November|Oscar|Papa|Quebec|Romeo|Sierra|Tango|Uniform|Victor|Whiskey|Xray|Yankee|Zulu)\b"
 r"\btaxiway\b"
@@ -2832,16 +2866,17 @@ r"\bterrain\b"
 r"\brising\s+terrain\b"
 r"\bhigh\s+terrain\b"
 r"\bterrain\s+elevation\b"
-r"\bterraing\s+(rising\s+rapidly)\b"
+r"\bterrain\s+(rising\s+rapidly)\b"
 
 #Time
+r"\bflight\s+plan\s+(will\s+follow)\b"
 r"\blater\s+than\b"
 r"\bstill\b"
 r"\balready\b"
 r"\bas\s+soon\s+as\s+ready\b"
 r"\binitially\b"
 r"\bshortly\b"
-r"#\bthereafter\b"
+
 r"\bfor\s+the\s+moment\b"
 r"\bat\s+the\s+moment\b"
 r"\bfor\s+a\s+moment\b"
@@ -2888,7 +2923,7 @@ r"\blater\b"
 r"\bthen\b"
 
 #THENSTOP
-r"to stop THEN expansion"
+r"THEN stop nesting"
 
 #Through
 r"\bthrough\b"
@@ -2924,6 +2959,8 @@ r"\blanding\s+traffic\b"
 r"\btraffic\s+landing\b"
 r"\bunidentified\s+traffic\b"
 
+#TRAFFICINFOSTOP
+r"TRAFFICINFO stop nesting"
 
 
 #TrafficCircuit
@@ -2968,7 +3005,7 @@ r"\bclosed\s+right\s+traffic\b"
 #TRANSITION
 r"\btransition\b"
 r"\btransit\b"
-r"\btransitioning\b"
+
 
 
 #turbulence
@@ -3004,7 +3041,7 @@ r"\b(until|untill)\b"
 r"\btill\b"
 
 #UNTILSTOP
-r"\bto stop expantion of UNTIL category\b"
+r"UNTIL stop nesting"
 
 #upto
 r"\bup\s+to\b"
@@ -3015,7 +3052,7 @@ r"\bconfirm\b"
 
 
 #VIA
-r"\bvia(?:\s+the)?\b"
+r"\bvia\b"
 
 #Vehicle
 r"\bvehicle\b"
@@ -3162,6 +3199,7 @@ r"\b(?:the\s+)?(?:waypoint\s+)?logan\b"
 r"\b(?:the\s+)?(?:waypoint\s+)?lomki\b"
 r"\b(?:the\s+)?(?:waypoint\s+)?lomsi\b"
 r"\b(?:the\s+)?(?:waypoint\s+)?lonam\b"
+r"\b(?:the\s+)?(?:waypoint\s+)?lumen\b"
 r"\b(?:the\s+)?(?:waypoint\s+)?lurag\b"
 r"\b(?:the\s+)?(?:waypoint\s+)?mates\b"
 r"\b(?:the\s+)?(?:waypoint\s+)?merce\b"
@@ -3248,12 +3286,6 @@ r"\b(?:the\s+)?(?:waypoint\s+)?yorke\b"
 r"\b(?:the\s+)?(?:waypoint\s+)?zeday\b"
 r"\b(?:the\s+)?(?:waypoint\s+)?zippy\b"
 
-r"#\bresume\s+([a-z]{5}\d*)\b"
-r"#\bvia\s+([a-z]{5}\d*)\b"
-r"#\b([a-z]{5}\d*)\s+arrival\b"
-r"#\b([a-z]{5}\d)\s+departure\b"
-r"#\bdirect\s+([a-z]{5}\d*)\b"
-r"#\bdescend\s+via\s+([a-z]{5})\b"
 r"\bwaypoint\b"
 r"\b(?:waypoint|fix|direct)\s+((Alfa|Alpha|Bravo|Charlie|Delta|Echo|Foxtrot|Golf|Hotel|India|Juliet[t]?|Kilo|Lima|Mike|November|Oscar|Papa|Quebec|Romeo|Sierra|Tango|Uniform|Victor|Whiskey|Xray|Yankee|Zulu)(\s+(Alfa|Alpha|Bravo|Charlie|Delta|Echo|Foxtrot|Golf|Hotel|India|Juliet[t]?|Kilo|Lima|Mike|November|Oscar|Papa|Quebec|Romeo|Sierra|Tango|Uniform|Victor|Whiskey|Xray|Yankee|Zulu))*(\s+(Alfa|Alpha|Bravo|Charlie|Delta|Echo|Foxtrot|Golf|Hotel|India|Juliet[t]?|Kilo|Lima|Mike|November|Oscar|Papa|Quebec|Romeo|Sierra|Tango|Uniform|Victor|Whiskey|Xray|Yankee|Zulu))*\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|thousand|hundred)(\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|thousand|hundred))*(\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|thousand|hundred))*(\s+(zero|one|two|three|four|five|six|seven|eight|nine|niner|thousand|hundred))*)\b"
 
@@ -3266,8 +3298,6 @@ r"\bweather\s+area\b"
 
 
 #WhoObj
-r"#\byou\s+have\b"
-r"#\byou\s+are\b"
 r"\byou\b"
 r"\ball\s+aircrafts*\b"
 r"\blanding\s+aircraft\b"
@@ -3285,10 +3315,7 @@ r"\bWe\b"
 r"\bmy\b"
 r"\byour\b"
 
-#Why
 
-#WILL
-r"\bwill\b"
 
 #Wind
 r"\bwindshear\b"

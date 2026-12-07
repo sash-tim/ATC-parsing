@@ -109,6 +109,7 @@ def make_lexicon(dData):
         lines = regex_file.splitlines()
 
         dRegexCategory = {}
+        dAllCategories = {}
 
         """
         *dRegexCategory* dictionary maps all regexes from *regex.txt* into categories. Hence we can't 
@@ -123,6 +124,8 @@ def make_lexicon(dData):
             
             if record.startswith('#'):
                 category = record.strip(' #\n').upper()
+                
+                dAllCategories[category] = 1
             else:
                 regex = record.strip(' \n').replace('r"','').replace('"','').lower()
                 if regex != '':
@@ -130,6 +133,12 @@ def make_lexicon(dData):
 
         dData['regex_category'] = dRegexCategory            
 
+        '''
+        count = 1
+        for c in sorted(dAllCategories):
+            print(str(count)+'\t'+c)
+            count += 1   
+        '''    
 
         dRegexComplexity = {}
 
@@ -166,6 +175,8 @@ def make_lexicon(dData):
         """
 
         for item in dRegexCategory:
+
+            
             category = dRegexCategory[item]
             if category not in dCategoryFrequency:
                 dCategoryFrequency[category] = 0
@@ -232,6 +243,8 @@ def make_lexicon(dData):
         
 
         for category in dCategoryFrequency:
+
+           
             dCategoryPlaceholder[category] = {}
             if category in dPlaceholderNumber:
                 placeholder_number = dPlaceholderNumber[category] 
@@ -480,11 +493,25 @@ def make_lexicon(dData):
     
         res = ""
         for placeholder in dLexComplex:
+
+            
             a_ccg = dLexComplex[placeholder]
+
+            
+
             #category name may be extracted from placeholder name
             category = placeholder.replace('1','').upper()
-            # jst replace 1st placeholder from a rule from dLexComplex with all other placeholder related 
+
+                        
+
+            # just replace 1st placeholder from a rule from dLexComplex with all other placeholder related 
             # to related category
+
+
+
+
+                        
+
             for lex in a_ccg:
                 for placeholder_new in dData['category_placeholder'][category]:
                     res = res + placeholder_new + " => "+lex.replace(placeholder,placeholder_new)+"\n"
@@ -792,11 +819,19 @@ def make_lexicon(dData):
 
     """
 
-    preprocessing_parser = chart.CCGChartParser(lex_with_tmppreprocessing, chart.ApplicationRuleSet + chart.CompositionRuleSet)
-    command_parser = chart.CCGChartParser(lex_no_tmppreprocessing_no_filter_tmpfunction_tmpfinalfunction, chart.ApplicationRuleSet + chart.CompositionRuleSet)
-    LF_parser = chart.CCGChartParser(lex_with_filter, chart.ApplicationRuleSet + chart.CompositionRuleSet)
-    final_parser = chart.CCGChartParser(lex_with_tmpfunction, chart.ApplicationRuleSet + chart.CompositionRuleSet)
-    final_2_parser = chart.CCGChartParser(lex_with_tmpfinalfunction, chart.ApplicationRuleSet + chart.CompositionRuleSet)
+    trace = 2
+    
+    #preprocessing_parser = chart.CCGChartParser(lex_with_tmppreprocessing, chart.ApplicationRuleSet + chart.CompositionRuleSet, trace = trace)
+    preprocessing_parser = chart.CCGChartParser(lex_with_tmppreprocessing, chart.ApplicationRuleSet, trace = trace)
+    #command_parser = chart.CCGChartParser(lex_no_tmppreprocessing_no_filter_tmpfunction_tmpfinalfunction, chart.ApplicationRuleSet + chart.CompositionRuleSet, trace = trace)
+    command_parser = chart.CCGChartParser(lex_no_tmppreprocessing_no_filter_tmpfunction_tmpfinalfunction, chart.ApplicationRuleSet, trace=trace)
+    
+    #LF_parser = chart.CCGChartParser(lex_with_filter, chart.ApplicationRuleSet + chart.CompositionRuleSet, trace = trace)
+    LF_parser = chart.CCGChartParser(lex_with_filter, chart.ApplicationRuleSet, trace = trace)
+    #final_parser = chart.CCGChartParser(lex_with_tmpfunction, chart.ApplicationRuleSet + chart.CompositionRuleSet, trace = trace)
+    final_parser = chart.CCGChartParser(lex_with_tmpfunction, chart.ApplicationRuleSet + chart.CompositionRuleSet, trace = trace)
+    #final_2_parser = chart.CCGChartParser(lex_with_tmpfinalfunction, chart.ApplicationRuleSet + chart.CompositionRuleSet, trace = trace)
+    final_2_parser = chart.CCGChartParser(lex_with_tmpfinalfunction, chart.ApplicationRuleSet, trace = trace)
 
     dData['preprocessing_parser'] = preprocessing_parser
     dData['command_parser'] = command_parser
@@ -804,8 +839,8 @@ def make_lexicon(dData):
     dData['final_parser'] = final_parser
     dData['final_2_parser'] = final_2_parser
 
-
-def parsing_base(command, number_of_steps, dData, dPlaceholders):
+    
+def parsing_base(command, number_of_steps, dData, dPlaceholders, dParsingDebugData,trace):
     """
     This base internal function that is calling by parsing and parsing_debug functions.
 
@@ -827,10 +862,12 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
     The dictionary that may helpful to fix problems with parsing. It contains parsing results in
     the form of list of placeholders for each parsing epoch (parser used)  and step (steps 
     when same parser is used). 
+    - dParsingDebagData
+    Contains placeholder values for each epoch and step
 
     Returns logical form (string) that represents semantics of the command
     """
-
+    
     def command_normalization (command):
         """
         Command normalization including reduction of punctuation and replacement of some
@@ -859,6 +896,13 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
             if match:
                 command = re.sub(match.group(1),"", command, count=0)
 
+        pattern = r"\b\d\d(\:)\d\d\b"
+        p = re.compile(pattern, re.I)
+        iterator = p.finditer(command)
+        for match in iterator:
+            if match:
+                command = re.sub(match.group(1),"", command, count=0)
+
         
         command = command.replace("; "," ").replace(": "," ").replace(", "," ").replace(". "," ").replace("? "," ").replace('—',' ').replace("-"," ").replace("=","-").replace("’","'").replace("/"," ").replace("o'","o").replace("O'","O")
         command = command.replace(",","")
@@ -872,7 +916,7 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
 
         return command
     
-    def parse_command(parser, command, dData, epoch, step, dPlaceholders):
+    def parse_command(parser, command, dData, epoch, step, dPlaceholders, dParsingDebugData):
         """
         Main function to parse a command.
         Arguments:
@@ -890,7 +934,11 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
         - dPlaceholders
         Additional output data that may help to fix problems with parsing. Store
         placeholdes for each parsing epoch and step
+        - dParsingDebagData
+        Contains placeholder values for each epoch and step
         
+
+
         Returns a string - logical form
         """
 
@@ -905,7 +953,7 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
 
             # delete unneeded '*' 
             LF = LF.replace('*_','_').replace(')*',')')
-
+            
             # delete simple duplicated functions
             pattern = r"\b(_[a-z]+_)\(((\1\([\s\w\d\-\,\.\*\']+\)))\)"
             p = re.compile(pattern, re.I)
@@ -1310,8 +1358,8 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
             nExpansions = 0
             nParses = 0
             parses = []
-
-        
+            
+            
             segment_expanded = segment
             """
             The parsing is successful if 
@@ -1333,13 +1381,44 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
             else:
                 
                 LF = ''
+                LF_top = ''
+                tree_top = parses[0]
+
+                #print('total trees:'+str(len(parses)))
+                count = 0
+                max_count = 500
                 for t in parses:
                     (token, op) = t.label()
                     LF = str(token.semantics())
-                    break
+                    if count == 0:
+                        LF_top = LF
+                    
+                    if 'CONTROLFUNCTION' in LF:
+                        LF_top = LF
+                        tree_top = parses[count]
+                        #print('CONTROLFUNCTION tree count: '+str(count))
+                                            
+                        break
+                    
+                    if max_count < count:
+                        break
+                    count += 1
+                    
 
-                
-                LF_replacement = LF
+                # print parse derivation tree
+                if trace > 0:
+                    step_id = epoch+step
+
+                    if dParsingDebugData['debug'] == True:
+                        
+                        print('\nSEGMENT: '+segment.strip('\n'))
+                        print("DERIVATION TREE:\n")
+                    
+                        chart.printCCGDerivation(tree_top)
+                        
+                                            
+                    
+                LF_replacement = LF_top
                 
                 
                 for X in dReplacement_1:
@@ -1355,7 +1434,7 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
                 
                 return LF_replacement
 
-
+                    
         LF_final = ''
 
         dReplacement_1 = {}
@@ -1366,8 +1445,9 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
             new_command_1 = text2placeholders(command, dData, dReplacement_1)
             new_command_2 = replace_unknown_phrases(new_command_1, dData, dReplacement_2)
 
-            
             command_new = new_command_2
+
+                        
             
             pattern = r"\b(x)\d+\b"
             p = re.compile(pattern, re.I)
@@ -1377,20 +1457,42 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
                     command_new = re.sub(match.group(1),"X", command_new, count=1)
         else:
             command_new = LF2placeholders(command, dReplacement_1)
+
+        
             
         id = epoch+step
         dPlaceholders[id] = command_new
-            
+        dParsingDebugData[id] = dReplacement_1
+
+
+        if dParsingDebugData['debug'] == True:                
+            print('\nCOMMAND: '+command) 
+            print('LEXICON: '+current_lexicon)
+            print('STEP: '+str(step))
+
+            tags = dPlaceholders[id]                                                
+            print('TAGS: '+tags)    
+            print("TAG VALUES:")
+            for tag in tags.split(' '):
+                if tag == '':
+                    continue
+                if tag in dParsingDebugData[id]:   
+                    print("\t"+tag+':\t'+dParsingDebugData[id][tag].strip("<>"))
+
         
 
         # parse command with expansion -------------------------
 
         maxExpansion = 1
         
+                
+        
         LF_replacement = parse_segment(parser, command_new, maxExpansion, dReplacement_1, dReplacement_2)
         
         
         if LF_replacement != '':
+
+                   
 
             """
             Clean function _context_(...) by its argument if it is another function
@@ -1407,6 +1509,9 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
                 
             
             LF_final = LF_final +LF_replacement+'; '
+
+                                   
+
         else:
             """ 
             we need to split the sentence into segments
@@ -1424,6 +1529,9 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
         
 
                     if LF_replacement != '':
+
+                        
+
                         # replace function _context_() by its argument if it is another function
                         pattern = r"\b_context_\(_(.+)\)"
                         p = re.compile(pattern, re.I)
@@ -1436,6 +1544,9 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
                             LF_replacement = clean_LF(LF_replacement)
                             
                         LF_final = LF_final +LF_replacement+'; '
+
+                                                
+
                         command_new = ' '.join(command_new_words[j+1:len(command_new_words)+1])   
                         break
                     
@@ -1446,7 +1557,7 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
             #LF_final = LF_final.replace('STOP_(','_(')            
             LF_final = LF_final.replace('\n*','')            
                 
-                            
+                                       
         return LF_final
 
     command = command_normalization(command)
@@ -1454,20 +1565,28 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
     
     preprocessing_parser = dData['preprocessing_parser']
     command_parser = dData['command_parser']
-    LF_parser = dData['LF_parser'] # we will ignore LF parser in this version
+    #LF_parser = dData['LF_parser'] # we will ignore LF parser in this version
     final_parser = dData['final_parser']
     final_2_parser = dData['final_2_parser']
 
+    current_lexicon = ''
     
     #preprocessing parse ------------------------------
-
+    
+    if dParsingDebugData['debug'] == True:
+        current_lexicon = 'pre-processing'
+        
     
     LF_old = ''
     epoch = 0
 
     for i in range(number_of_steps):
+
+        
         if i == 0:
-            LF = parse_command(preprocessing_parser, command, dData, epoch, i, dPlaceholders)
+
+            
+            LF = parse_command(preprocessing_parser, command, dData, epoch, i, dPlaceholders, dParsingDebugData)
             
 
             if LF == LF_old:
@@ -1475,7 +1594,8 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
             else:
                 LF_old = LF
         else:
-            LF = parse_command(preprocessing_parser, LF, dData, epoch, i, dPlaceholders)
+            LF = parse_command(preprocessing_parser, LF, dData, epoch, i, dPlaceholders,dParsingDebugData)
+            
 
             
             if LF == LF_old:
@@ -1483,9 +1603,9 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
             else:
                 LF_old = LF
 
-        # remove _TMPPREPROCESSING_ but not its arguments
+        # remove _TMPPREPROCESSING_ and _CONTROLFUNCTION_ but not its arguments
 
-        for word in ['_tmppreprocessing_','_tmppreprocessing_','_tmppreprocessing_',]:
+        for word in ['_tmppreprocessing_','_tmppreprocessing_','_tmppreprocessing_','_tmppreprocessing_','_tmppreprocessing_','_controlfunction_','_controlfunction_','_controlfunction_',]:
 
             word = word.upper()
 
@@ -1529,53 +1649,134 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
                 break   
 
             LF_new = LF.replace(to_replace, replace_by)
+            
+
                     
             if LF_new != LF:
                 LF = LF_new
                 
         if LF == LF_old:
+                    
             break
         else:
+                         
             LF_old = LF
-        
+
+        if dParsingDebugData['debug'] == True:
+            print('\nLF: '+LF)
+                        
     
     LF = LF.replace('STOP_(','_(')
-
-
+    if dParsingDebugData['debug'] == True:
+        print('\nLF: '+LF)
+            
     
     
     #command parse -----------------------------
+
+    if dParsingDebugData['debug'] == True:
+        current_lexicon = 'main'
+    
 
     LF_old = LF
     epoch = 10
 
     for i in range(1,number_of_steps):
         
-        LF = parse_command(command_parser, LF, dData, epoch, i, dPlaceholders)
-   
+        LF = parse_command(command_parser, LF, dData, epoch, i, dPlaceholders, dParsingDebugData)
+        
+
+        # remove _CONTROLFUNCTION_ but not its arguments
+        
+        for word in ['_controlfunction_','_controlfunction_','_controlfunction_',]:
+
+            word = word.upper()
+
+            if LF.find(word) < 0:
+                continue
+
+            while True:
+            
+                ind = LF.index(word)
+                to_check = LF[ind+len(word):]
+
+                is_found = False
+                to_replace = word
+                replace_by = ''
+                n_open = 0
+                n_close = 0
+                
+                for s in to_check:
+                    
+                    to_replace = to_replace+s
+
+                    if s == ',' and n_close > 0 and n_open == n_close + 1:
+                        s = ';'
+                    replace_by = replace_by+s
+                    
+                    if s == '(':
+                        n_open += 1
+                            
+                    if s == ')':
+                        n_close += 1
+
+                    
+                    if n_open == n_close:
+                        is_found = True
+                        break
+
+                if is_found :
+                    replace_by = replace_by[1:-1]
+                    break
+
+                break   
+
+            LF_new = LF.replace(to_replace, replace_by)
+            
+
+                    
+            if LF_new != LF:
+                LF = LF_new
+        
+        
         if LF == LF_old:
+                     
             break
         else:
+                         
             LF_old = LF
-
         
+        if dParsingDebugData['debug'] == True:
+            print('\nLF: '+LF)
+                    
+            
     LF = LF.replace('STOP_(','_(')
-    
+    if dParsingDebugData['debug'] == True:
+        print('\nLF: '+LF)
+                
+        
     
 
     # final parse -----------------------
 
+    if dParsingDebugData['debug'] == True:
+        current_lexicon = 'post-processing'
+        
+
+
     LF_old = LF
+    
 
     epoch = 20
 
     for i in range(1,number_of_steps):
-        LF = parse_command(final_parser, LF, dData, epoch, i, dPlaceholders)
-   
+        LF = parse_command(final_parser, LF, dData, epoch, i, dPlaceholders, dParsingDebugData)
         
-        # remove _TMPFUNCTION_ but not its arguments
 
-        for word in ['_tmpfunction_']:
+        
+        # remove _TMPFUNCTION_ AND _CONTROLFUNCTION_ but not its arguments
+
+        for word in ['_tmpfunction_','_tmpfunction_','_tmpfunction_','_cantrolfunction_','_controlfunction_','_controlfunction_',]:
 
             word = word.upper()
 
@@ -1619,33 +1820,48 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
                 break   
 
             LF_new = LF.replace(to_replace, replace_by)
-                    
+            
+        
             if LF_new != LF:
                 LF = LF_new
                 
         if LF == LF_old:
+                        
             break
         else:
+                         
             LF_old = LF
         
-        
+        if dParsingDebugData['debug'] == True:
+            print('\nLF: '+LF)
+                        
         
     LF = LF.replace('STOP_(','_(')
-
+    if dParsingDebugData['debug'] == True:
+        print('\nLF: '+LF)
+                
+        
 
 
     # final_2 parse ---------------------
 
+    if dParsingDebugData['debug'] == True:
+        current_lexicon = 'post-processing-final'
+        
+                
+
     LF_old = LF
+    
 
     epoch = 30
 
     for i in range(1,number_of_steps):
-        LF = parse_command(final_2_parser, LF, dData, epoch, i, dPlaceholders)
+        LF = parse_command(final_2_parser, LF, dData, epoch, i, dPlaceholders, dParsingDebugData)
+        
    
-        # remove _TMPFINALFUNCTION_ but not its arguments
+        # remove _TMPFINALFUNCTION_ _CONTROLFUNCTION _but not its arguments
 
-        for word in ['_tmpfinalfunction_']:
+        for word in ['_tmpfinalfunction_','_tmpfinalfunction_','_tmpfinalfunction_','_controlfunction_','_controlfunction_','_controlfunction_',]:
 
             word = word.upper()
 
@@ -1692,14 +1908,23 @@ def parsing_base(command, number_of_steps, dData, dPlaceholders):
                     
             if LF_new != LF:
                 LF = LF_new
-                
+                            
         if LF == LF_old:
+                            
             break
         else:
+                        
             LF_old = LF
-        
-    LF = LF.replace('STOP_(','_(')
 
+        if dParsingDebugData['debug'] == True:
+            print('\nLF: '+LF)
+                    
+            
+    LF = LF.replace('STOP_(','_(')
+    if dParsingDebugData['debug'] == True:
+        print('\nLF: '+LF)
+                
+        
         
     return LF
 
@@ -1709,12 +1934,13 @@ def parsing(command, number_of_steps, dData):
 
     Logical form of the parsing result is returned. 
     '''
-
+    trace = 0
     dPlaceholders = {}
-    LF = parsing_base(command, number_of_steps, dData, dPlaceholders)
+    dParsingDebugData = {'debug':False}
+    LF = parsing_base(command, number_of_steps, dData, dPlaceholders, dParsingDebugData, trace)
     return LF
 
-def parsing_debug(command, number_of_steps, dData, dPlaceholders):
+def parsing_debug(command, number_of_steps, dData, dPlaceholders, dParsingDebugData):
 
     '''
     Arguments have same meaning as in parsing_base command.
@@ -1725,8 +1951,11 @@ def parsing_debug(command, number_of_steps, dData, dPlaceholders):
     the lexicon related files - regex.txt and lexicon_complex.txt
     '''
 
+    dParsingDebugData['debug'] = True
+        
+    trace = 2
 
-    LF = parsing_base(command, number_of_steps, dData, dPlaceholders)
+    LF = parsing_base(command, number_of_steps, dData, dPlaceholders, dParsingDebugData, trace)
     return LF
 
 def logicalForm2JSON(LF):
@@ -1854,7 +2083,7 @@ def logicalForm2JSON(LF):
         
         JSON_word_set = extract_set_of_words(sJSON)
         JSON_word_list = extract_list_of_words(sJSON)
-        prepositions = ['have',
+        prepositions = ['have','will','be',
                         'are','over','be','being',
                         'an','just','the','my','this',]
         check_word_set = JSON_word_set.intersection(prepositions)
